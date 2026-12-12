@@ -1,4 +1,4 @@
-package jbc.client;
+package io.github.jeremybcook.client;
 
 import static org.junit.Assert.*;
 

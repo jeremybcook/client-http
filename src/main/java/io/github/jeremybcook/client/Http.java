@@ -1,4 +1,4 @@
-package jbc.client;
+package io.github.jeremybcook.client;
 
 import java.io.BufferedReader;
 import java.io.ByteArrayInputStream;
@@ -42,7 +42,7 @@ import org.apache.http.impl.client.HttpClientBuilder;
 import org.apache.http.ssl.SSLContexts;
 import org.apache.http.util.EntityUtils;
 
-import jbc.nestedbuilder.NestedBuilder;
+import io.github.jeremybcook.nestedbuilder.NestedBuilder;
 
 public class Http {
     private static final String DEFAULT_USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.3";

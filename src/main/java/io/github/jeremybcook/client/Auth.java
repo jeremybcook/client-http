@@ -1,6 +1,6 @@
-package jbc.client;
+package io.github.jeremybcook.client;
 
-import jbc.nestedbuilder.NestedBuilder;
+import io.github.jeremybcook.nestedbuilder.NestedBuilder;
 
 public enum Auth {
     BEARER_TOKEN,

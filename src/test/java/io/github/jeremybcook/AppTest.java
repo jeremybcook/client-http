@@ -1,4 +1,4 @@
-package jbc;
+package io.github.jeremybcook;
 
 import static org.junit.Assert.assertTrue;
 

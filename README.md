@@ -1,11 +1,24 @@
 # HTTP client
 
+## Building
+
+Until GitHub Packages is configured as a Maven dependency source, install
+`io.github.jeremybcook:nestedbuilder:0.2.0` locally before building this
+project. From the `client-http` directory, run:
+
+```shell
+mvn -f ../java-libraries/nestedbuilder/pom.xml install
+mvn verify
+```
+
+## Configuration
+
 Configure client-wide defaults and authentication using nested builders:
 
 ```java
 import java.time.Duration;
-import jbc.client.Auth;
-import jbc.client.Http;
+import io.github.jeremybcook.client.Auth;
+import io.github.jeremybcook.client.Http;
 
 Http http = new Http.Builder()
     .userAgent("MyApplication/1.0")

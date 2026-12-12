@@ -1,4 +1,4 @@
-package jbc.client.metrics;
+package io.github.jeremybcook.client.metrics;
 
 import java.util.HashMap;
 import java.util.UUID;

@@ -1,0 +1,22 @@
+# Maven build output
+target/
+*.class
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Eclipse
+.classpath
+.project
+.settings/
+.factorypath
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Operating system files
+.DS_Store
+Thumbs.db
