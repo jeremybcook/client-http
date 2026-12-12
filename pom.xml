@@ -6,15 +6,21 @@
 
     <groupId>io.github.jeremybcook</groupId>
     <artifactId>client-http</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    <version>0.1.0</version>
 
     <name>client-http</name>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <maven.compiler.source>21</maven.compiler.source>
-        <maven.compiler.target>21</maven.compiler.target>
+        <maven.compiler.release>21</maven.compiler.release>
     </properties>
+
+    <distributionManagement>
+        <repository>
+            <id>github-client-http</id>
+            <url>https://maven.pkg.github.com/jeremybcook/client-http</url>
+        </repository>
+    </distributionManagement>
 
     <repositories>
         <repository>

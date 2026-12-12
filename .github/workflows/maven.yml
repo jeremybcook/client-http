@@ -1,0 +1,61 @@
+name: Maven build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  verify:
+    name: Verify with Java ${{ matrix.java }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        java: ['21', '25']
+    steps:
+      - uses: actions/checkout@v6
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+          cache: maven
+          cache-dependency-path: pom.xml
+      - name: Test release automation
+        if: matrix.java == '21'
+        run: python3 -B -m unittest discover -s .github/scripts -p 'test_*.py'
+      - name: Build and test client-http
+        run: mvn --batch-mode --no-transfer-progress --settings .github/maven-settings.xml verify
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  publish:
+    name: Publish new client-http version
+    if: github.event_name == 'push'
+    needs: verify
+    runs-on: ubuntu-latest
+    concurrency:
+      group: client-http-publish
+      queue: max
+    permissions:
+      contents: write
+      packages: write
+    steps:
+      - uses: actions/checkout@v6
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: pom.xml
+      - name: Publish and tag if new
+        run: python3 .github/scripts/publish_client_http.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

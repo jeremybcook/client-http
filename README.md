@@ -41,6 +41,23 @@ Maven may use a previously cached copy of the package. Other projects that
 consume `client-http` also need access to GitHub Packages to resolve its
 transitive `nestedbuilder` dependency.
 
+## Automated builds and releases
+
+GitHub Actions builds and tests on Java 21 and 25 for pushes to `main` and
+pull requests targeting `main`. It authenticates to GitHub Packages with the
+workflow's `GITHUB_TOKEN` to download `nestedbuilder`; cross-repository access
+must be available to that token.
+
+To publish a release, set a new three-part numeric version in the POM and push
+it to `main`. After both checks pass, Actions publishes to GitHub Packages and
+creates a tag such as `client-http-v0.1.0`. Pull requests do not publish.
+Existing tagged packages are not overwritten. If a package or tag is missing
+or incomplete after a failed release, inspect both before resolving the
+inconsistency and rerunning the job.
+
+If publication succeeded but tagging failed, verify the published artifacts
+and release commit before creating the missing tag for that exact commit.
+
 ## Configuration
 
 Configure client-wide defaults and authentication using nested builders:
