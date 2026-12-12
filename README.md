@@ -2,14 +2,44 @@
 
 ## Building
 
-Until GitHub Packages is configured as a Maven dependency source, install
-`io.github.jeremybcook:nestedbuilder:0.2.0` locally before building this
-project. From the `client-http` directory, run:
+The `nestedbuilder` dependency is hosted on GitHub Packages. Downloads require
+authentication, even though the package is public.
+
+Create a GitHub **personal access token (classic)** with `read:packages` and
+an appropriate expiration. Keep the token out of source control and chat.
+Set the `GITHUB_PACKAGES_TOKEN` environment variable in your build environment,
+and add the following server to your user Maven settings (`~/.m2/settings.xml`):
+
+```xml
+<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0">
+  <servers>
+    <server>
+      <id>github-java-libraries</id>
+      <username>jeremybcook</username>
+      <password>${env.GITHUB_PACKAGES_TOKEN}</password>
+    </server>
+  </servers>
+</settings>
+```
+
+If you already have Maven settings, add the `server` entry to the existing
+`servers` element instead of replacing the file. The server ID must match the
+repository ID in the POM. An environment variable avoids committing the token;
+its storage and visibility depend on how your system sets it.
+
+With Maven 3.10 or later, consider adding `repositoryOrigins` to the server
+entry to restrict those credentials to `https://maven.pkg.github.com`; see
+the [Maven settings reference](https://maven.apache.org/settings.html#Server_Repository_Origins).
+
+From the `client-http` directory, run:
 
 ```shell
-mvn -f ../java-libraries/nestedbuilder/pom.xml install
 mvn verify
 ```
+
+Maven may use a previously cached copy of the package. Other projects that
+consume `client-http` also need access to GitHub Packages to resolve its
+transitive `nestedbuilder` dependency.
 
 ## Configuration
 
